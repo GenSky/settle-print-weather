@@ -1,0 +1,3 @@
+var http=require('http'),fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'..');
+var types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8'};
+http.createServer(function(req,res){var u=decodeURIComponent(req.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';var f=path.resolve(root,'.'+u);if(f.indexOf(root)!==0){res.writeHead(403);return res.end('forbidden')}fs.readFile(f,function(e,b){if(e){res.writeHead(404);return res.end('not found')}res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(b)})}).listen(4173,'127.0.0.1');
